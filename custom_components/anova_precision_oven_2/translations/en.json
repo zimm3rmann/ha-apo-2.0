@@ -1,0 +1,214 @@
+{
+  "title": "Anova Precision Oven 2.0",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Anova Precision Oven 2.0",
+        "description": "Enter a Personal Access Token from the Anova Oven app. Create one from More > Developer > Personal Access Tokens.\n\nDocs: {docs_url}",
+        "data": {
+          "token": "Personal Access Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to Anova.",
+      "invalid_auth": "The Personal Access Token was rejected by Anova.",
+      "invalid_token": "Tokens must start with anova-.",
+      "no_supported_devices": "No Anova Precision Oven 2.0 devices were found on this account.",
+      "timeout": "Timed out waiting for Anova device discovery.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "These Anova oven devices are already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "State"
+      },
+      "dry_bulb_temperature": {
+        "name": "Dry bulb temperature"
+      },
+      "dry_bulb_setpoint": {
+        "name": "Dry bulb setpoint"
+      },
+      "wet_bulb_temperature": {
+        "name": "Wet bulb temperature"
+      },
+      "wet_bulb_setpoint": {
+        "name": "Wet bulb setpoint"
+      },
+      "probe_temperature": {
+        "name": "Probe temperature"
+      },
+      "relative_humidity": {
+        "name": "Relative humidity"
+      },
+      "steam_percentage": {
+        "name": "Steam percentage"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "timer_remaining": {
+        "name": "Timer remaining"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Running"
+      },
+      "door": {
+        "name": "Door"
+      },
+      "heating": {
+        "name": "Heating"
+      },
+      "steam": {
+        "name": "Steam"
+      }
+    },
+    "button": {
+      "stop_cook": {
+        "name": "Stop cook"
+      }
+    }
+  },
+  "services": {
+    "start_roast": {
+      "name": "Start roast",
+      "description": "Start a dry bulb roast cook.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Anova oven device."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target dry bulb temperature in Celsius."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cook duration."
+        },
+        "fan_speed": {
+          "name": "Fan speed",
+          "description": "Convection fan speed percentage."
+        },
+        "rack_position": {
+          "name": "Rack position",
+          "description": "Rack position to send to Anova."
+        },
+        "top_element": {
+          "name": "Top element",
+          "description": "Enable the top heating element."
+        },
+        "bottom_element": {
+          "name": "Bottom element",
+          "description": "Enable the bottom heating element."
+        },
+        "rear_element": {
+          "name": "Rear element",
+          "description": "Enable the rear heating element."
+        }
+      }
+    },
+    "start_steam": {
+      "name": "Start steam",
+      "description": "Start a steam cook using relative humidity.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Anova oven device."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target dry bulb temperature in Celsius."
+        },
+        "humidity": {
+          "name": "Humidity",
+          "description": "Target relative humidity percentage."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cook duration."
+        },
+        "fan_speed": {
+          "name": "Fan speed",
+          "description": "Convection fan speed percentage."
+        },
+        "rack_position": {
+          "name": "Rack position",
+          "description": "Rack position to send to Anova."
+        },
+        "top_element": {
+          "name": "Top element",
+          "description": "Enable the top heating element."
+        },
+        "bottom_element": {
+          "name": "Bottom element",
+          "description": "Enable the bottom heating element."
+        },
+        "rear_element": {
+          "name": "Rear element",
+          "description": "Enable the rear heating element."
+        }
+      }
+    },
+    "start_sous_vide": {
+      "name": "Start sous vide",
+      "description": "Start a wet bulb sous vide cook.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Anova oven device."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target wet bulb temperature in Celsius."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cook duration."
+        },
+        "fan_speed": {
+          "name": "Fan speed",
+          "description": "Convection fan speed percentage."
+        },
+        "rack_position": {
+          "name": "Rack position",
+          "description": "Rack position to send to Anova."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop",
+      "description": "Stop the current oven cook.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Anova oven device."
+        }
+      }
+    },
+    "set_temperature_unit": {
+      "name": "Set temperature unit",
+      "description": "Set the oven display temperature unit.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Anova oven device."
+        },
+        "temperature_unit": {
+          "name": "Temperature unit",
+          "description": "Temperature unit to display on the oven."
+        }
+      }
+    }
+  }
+}
+

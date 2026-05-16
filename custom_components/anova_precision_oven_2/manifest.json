@@ -1,0 +1,12 @@
+{
+  "domain": "anova_precision_oven_2",
+  "name": "Anova Precision Oven 2.0",
+  "codeowners": ["@zimm3rmann"],
+  "config_flow": true,
+  "documentation": "https://github.com/zimm3rmann/ha-apo-2.0",
+  "integration_type": "device",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/zimm3rmann/ha-apo-2.0/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

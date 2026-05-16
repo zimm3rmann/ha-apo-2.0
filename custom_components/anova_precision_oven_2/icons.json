@@ -1,0 +1,20 @@
+{
+  "services": {
+    "start_roast": {
+      "service": "mdi:stove"
+    },
+    "start_steam": {
+      "service": "mdi:pot-steam-outline"
+    },
+    "start_sous_vide": {
+      "service": "mdi:waves"
+    },
+    "stop": {
+      "service": "mdi:stop-circle-outline"
+    },
+    "set_temperature_unit": {
+      "service": "mdi:thermometer"
+    }
+  }
+}
+

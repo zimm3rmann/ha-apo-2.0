@@ -1,0 +1,172 @@
+start_roast:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: anova_precision_oven_2
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 25
+          max: 250
+          mode: box
+          unit_of_measurement: C
+    duration:
+      required: true
+      default:
+        hours: 0
+        minutes: 30
+        seconds: 0
+      selector:
+        duration:
+    fan_speed:
+      default: 75
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+          unit_of_measurement: "%"
+    rack_position:
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+    top_element:
+      default: false
+      selector:
+        boolean:
+    bottom_element:
+      default: true
+      selector:
+        boolean:
+    rear_element:
+      default: true
+      selector:
+        boolean:
+
+start_steam:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: anova_precision_oven_2
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 25
+          max: 250
+          mode: box
+          unit_of_measurement: C
+    humidity:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+          unit_of_measurement: "%"
+    duration:
+      required: true
+      default:
+        hours: 0
+        minutes: 30
+        seconds: 0
+      selector:
+        duration:
+    fan_speed:
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+          unit_of_measurement: "%"
+    rack_position:
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+    top_element:
+      default: false
+      selector:
+        boolean:
+    bottom_element:
+      default: true
+      selector:
+        boolean:
+    rear_element:
+      default: true
+      selector:
+        boolean:
+
+start_sous_vide:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: anova_precision_oven_2
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 25
+          max: 100
+          mode: box
+          unit_of_measurement: C
+    duration:
+      required: true
+      default:
+        hours: 1
+        minutes: 0
+        seconds: 0
+      selector:
+        duration:
+    fan_speed:
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+          unit_of_measurement: "%"
+    rack_position:
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+
+stop:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: anova_precision_oven_2
+
+set_temperature_unit:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: anova_precision_oven_2
+    temperature_unit:
+      required: true
+      selector:
+        select:
+          options:
+            - C
+            - F
+
