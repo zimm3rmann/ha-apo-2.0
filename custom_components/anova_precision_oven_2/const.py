@@ -12,7 +12,7 @@ API_ENDPOINT = "wss://devices.anovaculinary.io"
 API_SUPPORTED_ACCESSORIES = "APO"
 ANOVA_PAT_DOCS_URL = "https://developer.anovaculinary.com/docs/devices/wifi/personal-access-tokens"
 
-PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON]
+PLATFORMS = [Platform.CLIMATE, Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON]
 
 ATTR_DEVICE_ID = "device_id"
 ATTR_TEMPERATURE = "temperature"
@@ -30,4 +30,3 @@ SERVICE_START_STEAM = "start_steam"
 SERVICE_START_SOUS_VIDE = "start_sous_vide"
 SERVICE_STOP = "stop"
 SERVICE_SET_TEMPERATURE_UNIT = "set_temperature_unit"
-

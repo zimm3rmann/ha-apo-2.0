@@ -18,7 +18,9 @@ Build a HACS-installable Home Assistant custom integration for the Anova Precisi
 - Discovers `oven_v2` devices from `EVENT_APO_WIFI_LIST`.
 - Tracks live APO 2.0 state from `EVENT_APO_STATE`.
 - Exposes Home Assistant entities for oven state and common telemetry.
+- Exposes a climate entity for compact area and thermostat-style control.
 - Provides explicit service actions for oven control.
+- Includes local brand images under the integration `brand/` directory.
 
 ## Known Follow-Up Work
 
@@ -26,4 +28,3 @@ Build a HACS-installable Home Assistant custom integration for the Anova Precisi
 - Confirm all service command payloads against real oven behavior.
 - Add Home Assistant integration tests once the repository has a standard test harness.
 - Add release packaging after the first public tag.
-

@@ -10,9 +10,10 @@ This project is unofficial and is not affiliated with or endorsed by Anova Culin
 - Personal Access Token authentication from the Anova Oven app
 - Discovery of paired `oven_v2` devices
 - Home Assistant device entries for discovered ovens
+- A climate entity for compact area and thermostat-style control
 - Temperature, humidity, timer, state, and diagnostic sensors
 - Door, running, heating, and steam binary sensors
-- Stop cook button
+- Stop cook button, disabled by default because the climate entity provides off control
 - Service actions for roast, steam, sous vide, stop, and display temperature unit
 
 ## Requirements
@@ -39,6 +40,7 @@ Create a token in the Anova Oven app from `More > Developer > Personal Access To
 
 Each discovered oven creates:
 
+- Oven climate control
 - State
 - Dry bulb temperature
 - Dry bulb setpoint
@@ -58,6 +60,30 @@ Each discovered oven creates:
 
 Some values may be unknown until the oven reports that field. Diagnostics can be downloaded from Home Assistant if a payload path needs to be checked.
 
+## Climate Control
+
+The main oven entity is exposed as a Home Assistant climate entity so area dashboards show one compact control instead of separate controls.
+
+It supports:
+
+- On and off
+- Current temperature
+- Target temperature
+- Target humidity, defaulting to 0
+- Fan speed
+- Heating element preset
+
+Heating element presets are:
+
+- Rear
+- Top
+- Bottom
+- Top + bottom
+- Top + rear
+- Bottom + rear
+
+Anova's Personal Access Token API currently documents start and stop commands, not in-place edit commands. When the oven is already running, changing climate settings sends a new single-stage manual cook with the updated settings.
+
 ## Service Actions
 
 The integration registers these service actions:
@@ -73,6 +99,10 @@ Start actions require an explicit Home Assistant device target, temperature, and
 ## Safety
 
 Starting an oven remotely has real-world risk. Confirm settings on the oven before relying on automations, and keep cook automations conservative.
+
+## Brand Assets
+
+The repository includes Anova logo assets in `brand/` for HACS and `custom_components/anova_precision_oven_2/brand/` for Home Assistant's local brand image support. The logo is used only to identify Anova-compatible devices and may still be subject to trademark restrictions.
 
 ## Development
 
@@ -95,4 +125,3 @@ Project notes and live-test steps are in `aidocs/`.
 - https://developer.anovaculinary.com/docs/devices/wifi/authentication
 - https://developer.anovaculinary.com/docs/devices/wifi/oven-commands
 - https://github.com/anova-culinary/developer-project-wifi
-

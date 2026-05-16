@@ -6,6 +6,15 @@ from typing import Any
 
 from .models import AnovaOvenDevice
 
+HEAT_ELEMENT_MODES = {
+    "Rear": (False, False, True),
+    "Top": (True, False, False),
+    "Bottom": (False, True, False),
+    "Top + bottom": (True, True, False),
+    "Top + rear": (True, False, True),
+    "Bottom + rear": (False, True, True),
+}
+
 
 def deep_merge(target: dict[str, Any], update: dict[str, Any]) -> dict[str, Any]:
     for key, value in update.items():
@@ -125,6 +134,10 @@ def dry_bulb_setpoint(device: AnovaOvenDevice) -> float | int | None:
     )
 
 
+def target_temperature(device: AnovaOvenDevice) -> float | int | None:
+    return dry_bulb_setpoint(device) or wet_bulb_setpoint(device)
+
+
 def wet_bulb_temperature(device: AnovaOvenDevice) -> float | int | None:
     return as_number(
         first_path(
@@ -187,6 +200,26 @@ def relative_humidity(device: AnovaOvenDevice) -> float | int | None:
                 "steamGenerators.relativeHumidity.current",
                 "nodes.humidity.current",
                 "humidity.current",
+            ),
+        )
+    )
+
+
+def humidity_setpoint(device: AnovaOvenDevice) -> float | int | None:
+    return as_number(
+        first_path(
+            device.state,
+            (
+                "state.nodes.steamGenerators.relativeHumidity.setpoint",
+                "payload.state.nodes.steamGenerators.relativeHumidity.setpoint",
+                "state.nodes.steamGenerators.steamPercentage.setpoint",
+                "payload.state.nodes.steamGenerators.steamPercentage.setpoint",
+                "nodes.steamGenerators.relativeHumidity.setpoint",
+                "payload.nodes.steamGenerators.relativeHumidity.setpoint",
+                "steamGenerators.relativeHumidity.setpoint",
+                "nodes.steamGenerators.steamPercentage.setpoint",
+                "payload.nodes.steamGenerators.steamPercentage.setpoint",
+                "steamGenerators.steamPercentage.setpoint",
             ),
         )
     )
@@ -294,6 +327,51 @@ def heating(device: AnovaOvenDevice) -> bool | None:
     if not known:
         return None
     return any(known)
+
+
+def heat_element_mode(device: AnovaOvenDevice) -> str | None:
+    top = as_bool(
+        first_path(
+            device.state,
+            (
+                "state.nodes.heatingElements.top.on",
+                "payload.state.nodes.heatingElements.top.on",
+                "nodes.heatingElements.top.on",
+                "payload.nodes.heatingElements.top.on",
+                "heatingElements.top.on",
+            ),
+        )
+    )
+    bottom = as_bool(
+        first_path(
+            device.state,
+            (
+                "state.nodes.heatingElements.bottom.on",
+                "payload.state.nodes.heatingElements.bottom.on",
+                "nodes.heatingElements.bottom.on",
+                "payload.nodes.heatingElements.bottom.on",
+                "heatingElements.bottom.on",
+            ),
+        )
+    )
+    rear = as_bool(
+        first_path(
+            device.state,
+            (
+                "state.nodes.heatingElements.rear.on",
+                "payload.state.nodes.heatingElements.rear.on",
+                "nodes.heatingElements.rear.on",
+                "payload.nodes.heatingElements.rear.on",
+                "heatingElements.rear.on",
+            ),
+        )
+    )
+    if None in {top, bottom, rear}:
+        return None
+    for mode, elements in HEAT_ELEMENT_MODES.items():
+        if elements == (top, bottom, rear):
+            return mode
+    return None
 
 
 def steam_active(device: AnovaOvenDevice) -> bool | None:

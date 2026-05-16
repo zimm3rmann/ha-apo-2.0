@@ -180,12 +180,49 @@ class AnovaOvenClient:
             rear_element=rear_element,
         )
 
+    async def start_manual(
+        self,
+        device_id: str,
+        temperature: float,
+        humidity: int = 0,
+        fan_speed: int = 75,
+        rack_position: int = 3,
+        top_element: bool = False,
+        bottom_element: bool = False,
+        rear_element: bool = True,
+    ) -> None:
+        steam: dict[str, Any] = {
+            "mode": "idle",
+        }
+        title = "Manual"
+        if humidity > 0:
+            title = "Manual Steam"
+            steam = {
+                "mode": "relative-humidity",
+                "relativeHumidity": {
+                    "setpoint": humidity,
+                },
+            }
+        await self._start_cook(
+            device_id=device_id,
+            title=title,
+            temperature=temperature,
+            duration=None,
+            temperature_mode="dry",
+            fan_speed=fan_speed,
+            rack_position=rack_position,
+            top_element=top_element,
+            bottom_element=bottom_element,
+            rear_element=rear_element,
+            steam=steam,
+        )
+
     async def start_steam(
         self,
         device_id: str,
         temperature: float,
         humidity: int,
-        duration: int,
+        duration: int | None,
         fan_speed: int = 100,
         rack_position: int = 3,
         top_element: bool = False,
@@ -281,10 +318,17 @@ class AnovaOvenClient:
                     },
                 },
             },
-            "timer": {
-                "initial": duration,
-            },
         }
+        exit_conditions: dict[str, Any] = {}
+        if duration is not None:
+            action["timer"] = {
+                "initial": duration,
+            }
+            exit_conditions = {
+                "nodes.timer.mode": {
+                    "=": "completed",
+                },
+            }
         if steam is not None:
             action["steamGenerators"] = steam
         stage_id = str(uuid.uuid4())
@@ -301,11 +345,7 @@ class AnovaOvenClient:
                                 "do": action,
                                 "exit": {
                                     "conditions": {
-                                        "and": {
-                                            "nodes.timer.mode": {
-                                                "=": "completed",
-                                            },
-                                        },
+                                        "and": exit_conditions,
                                     },
                                 },
                                 "entry": {

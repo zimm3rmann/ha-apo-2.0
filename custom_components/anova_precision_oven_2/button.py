@@ -39,6 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 
 class AnovaButton(AnovaOvenEntity, ButtonEntity):
     entity_description: AnovaButtonDescription
+    _attr_entity_registry_enabled_default = False
 
     def __init__(self, client, device: AnovaOvenDevice, description: AnovaButtonDescription) -> None:
         super().__init__(client, device, description.key)
@@ -50,4 +51,3 @@ class AnovaButton(AnovaOvenEntity, ButtonEntity):
             await self.client.stop_oven(self.device.id)
         except AnovaApiError as err:
             raise HomeAssistantError(str(err)) from err
-
